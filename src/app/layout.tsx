@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,15 +21,44 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Purushottam Kumar — Full-Stack & Frontend Engineer",
   description:
     "Portfolio of Purushottam Kumar (React, Next.js, TypeScript, Django). Selected case studies in AI contract intelligence, multi-tenant storefronts, and production web systems.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Purushottam Kumar — Full-Stack & Frontend Engineer",
     description:
       "Frontend-focused full-stack engineer shipping React, Next.js, TypeScript, and Django products.",
+    url: SITE_URL,
+    siteName: "Purushottam Kumar",
     type: "website",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Purushottam Kumar",
+  url: SITE_URL,
+  jobTitle: "Frontend-Focused Full-Stack Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bokaro Steel City",
+    addressRegion: "Jharkhand",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://github.com/thecosmosray",
+    "https://www.linkedin.com/in/purushottam-kumar-52b20132a",
+    "https://preetisemwal.in",
+  ],
 };
 
 export default function RootLayout({
@@ -46,6 +76,10 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[#0B0B0C] text-[#F4F3EF] selection:bg-[#E5A96D]/25 selection:text-[#F4F3EF]"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         {children}
       </body>
     </html>
