@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowDownRight, FileDown, Mail } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { ResumePreviewButton } from "@/components/ResumePreviewButton";
 import { PROFILE } from "@/data/portfolio";
 
 export function SplitHero() {
@@ -46,16 +47,10 @@ export function SplitHero() {
               See My Work
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download="Purushottam-Kumar-Resume.pdf"
+            <ResumePreviewButton
               className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#F4F3EF] hover:border-[#FCD116] hover:text-[#FCD116] transition-colors min-h-[44px]"
-            >
-              <FileDown className="h-4 w-4" aria-hidden="true" />
-              Resume PDF
-            </a>
+              label="Preview Resume"
+            />
             <a
               href={`mailto:${PROFILE.email}`}
               className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-zinc-200 hover:border-white/35 transition-colors min-h-[44px]"

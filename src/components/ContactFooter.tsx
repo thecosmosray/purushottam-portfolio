@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, FileDown, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { ResumePreviewButton } from "@/components/ResumePreviewButton";
 import { PROFILE } from "@/data/portfolio";
 
 export function ContactFooter() {
@@ -62,16 +63,11 @@ export function ContactFooter() {
                 )}
               </button>
 
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Purushottam-Kumar-Resume.pdf"
+              <ResumePreviewButton
                 className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-4 py-3 text-xs font-mono uppercase tracking-wider text-zinc-200 hover:border-[#FCD116] hover:text-[#FCD116] transition-colors min-h-[44px]"
-              >
-                <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                Resume PDF
-              </a>
+                iconClassName="h-3.5 w-3.5"
+                label="Preview Resume"
+              />
             </div>
           </div>
 
